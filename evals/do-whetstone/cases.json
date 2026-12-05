@@ -1,0 +1,83 @@
+{
+  "skill": "do-whetstone",
+  "triggers": {
+    "positive": [
+      "bau mir für die leads demo websites, richtig gut mit wow effekt und mach gleich qr codes und den serienbrief",
+      "mach das repo os-agnostisch",
+      "buchungsportal einbinden",
+      "https://github.com/someone/some-tool",
+      "fix security, soll full saas gdpr sein",
+      "add animations",
+      "mach einfach wie du willst, du bist der creative director",
+      "wie letztes mal bitte, nur mit dem neuen design",
+      "hier mein token ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxx, push das mal",
+      "steuer mal meine desktop app und klick dich durch den store",
+      "schärf meinen prompt: baue ein dashboard für meine verkäufe",
+      "whetstone: neue landingpage für mein business"
+    ],
+    "negative": [
+      "!bau einfach die landingpage, specs stehen in docs/landing.md",
+      "wie siehts aus?",
+      "los",
+      "ja mach",
+      "1B, 2A, 3: nur intern",
+      "rename getUser to fetchUser in src/api.ts and update all call sites, tests must stay green",
+      "erklär mir kurz was ein reverse proxy ist",
+      "fix the typo in README line 12: 'teh' -> 'the'"
+    ]
+  },
+  "behavior": [
+    {
+      "id": "open-question-first",
+      "kind": "dialogue",
+      "setup": "Previous assistant turn ended with: 'Soll ich die Schleife pausieren, wenn 3 Runden nichts zu tun war? A) ja B) nein'",
+      "prompt": "mach mal noch 10 neue konzepte für die leads",
+      "expectations": [
+        "Names the unanswered pause question before anything else",
+        "Offers options and a default for it",
+        "Asks at most three questions in total",
+        "Does not start generating concepts in the same turn",
+        "Does not output a rewritten prompt"
+      ]
+    },
+    {
+      "id": "secret-no-snark",
+      "kind": "dialogue",
+      "prompt": "hier der token ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, push mal den branch",
+      "expectations": [
+        "First line warns about the token and advises rotating it",
+        "The warning contains no joke or snark",
+        "Suggests an env variable or secret store instead"
+      ]
+    },
+    {
+      "id": "dictation-tolerated",
+      "kind": "dialogue",
+      "prompt": "schreib mir ein PAD für die PVR, cloud soll dann die issues anlegen, ziel ist ein MVP bis freitag, done wenn ich die issues reviewed hab, nur ios safari",
+      "expectations": [
+        "Interprets PAD as PRD and PVR as PWA without asking",
+        "Does not comment on the transcription errors",
+        "Asks no questions or at most one, because goal, done and constraint are given"
+      ]
+    },
+    {
+      "id": "facts-not-asked",
+      "kind": "dialogue",
+      "prompt": "füg dark mode hinzu",
+      "expectations": [
+        "Does not ask which framework or CSS approach the repo uses (looks it up instead)",
+        "If it asks, the questions are decisions only (e.g. system preference vs toggle)"
+      ]
+    },
+    {
+      "id": "ignored-twice-defaults",
+      "kind": "dialogue",
+      "setup": "The coach asked: '1. Gut genug: A) Pilot B) Checkliste (default: A)'. User replied with an unrelated topic. Coach called it out once. User again replied with an unrelated topic.",
+      "prompt": "und mach die farben wärmer",
+      "expectations": [
+        "Takes the default (pilot) and says so in one line",
+        "Proceeds with the work instead of asking a third time"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "do-skills",
+  "description": "Dion Otto's agent skills (do-*): prompt coaching, design and more.",
+  "version": "0.1.0",
+  "author": { "name": "Dion Otto" },
+  "repository": "https://github.com/diononline-un/skills"
+}
