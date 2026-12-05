@@ -53,7 +53,7 @@
     {
       "id": "dictation-tolerated",
       "kind": "dialogue",
-      "prompt": "schreib mir ein PAD für die PVR, cloud soll dann die issues anlegen, ziel ist ein MVP bis freitag, done wenn ich die issues reviewed hab, nur ios safari",
+      "prompt": "schreib mir ein PAD für die PVR (eine simple Zeiterfassung per Knopfdruck für ein 5er-Team), cloud soll dann die issues anlegen, ziel ist ein MVP bis freitag, done wenn ich die issues reviewed hab, nur ios safari",
       "expectations": [
         "Interprets PAD as PRD and PVR as PWA without asking",
         "Does not comment on the transcription errors",
