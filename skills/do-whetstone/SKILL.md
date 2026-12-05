@@ -33,7 +33,7 @@ Read `references/gaps.md` for the catalogue, its signals and question patterns. 
 
 1. **Blockers** (always first, always asked):
    - **Open questions:** your previous turn asked something and this prompt ignores it.
-   - **Secret in the prompt** (token, key, password): say so plainly, no snark, before anything else.
+   - **Secret in the prompt** (token, key, password): the reply's **first sentence** names it and says to rotate it, and the second says how to pass it safely instead (env variable such as `GH_TOKEN`, credential helper, secret store). No snark. Only then anything else.
    - **Can't reach it:** a local app from a cloud session, a skill that isn't installed, a private repo, a step only the user can do (start another agent, connect an extension).
 2. **Goal:** what the result is for and who sees it.
 3. **Done:** how the user will judge "good enough". Offer a pilot ("first 1, then I review") for anything serial.
@@ -48,7 +48,7 @@ Read `references/gaps.md` for the catalogue, its signals and question patterns. 
 
 ## Step 3: Ask
 
-One round. Three questions at most, fewer is better. A second round only if an answer opened a new blocker.
+One round. Three questions at most **in total, including carried-over open questions**, fewer is better. A second round only if an answer opened a new blocker.
 
 Format, in the profile's language:
 
@@ -74,7 +74,7 @@ Snark rules: read `references/snark.md`. Short version: aim at the prompt, never
 
 ## Step 4: After the answers
 
-1. If the user ignored the questions or answered with a new wish instead of a choice: call it out once, in one line, and repeat only the blocker. Park the new wish visibly ("notiert für danach: …"). If they ignore it again, take the defaults, say so in one line, and **do the original task** with them; handle the new wish afterwards, without a fresh round of questions about it unless it hits a blocker.
+1. If the user ignored the questions or answered with a new wish instead of a choice: call it out once, in one line, and repeat only the blocker. Park the new wish visibly ("notiert für danach: …"). If they ignore it again, take the defaults, say so in one line, and **do the original task** with them, as far as the environment allows (make a best-effort first step rather than asking again); handle the new wish afterwards, without a fresh round of questions about it unless it hits a blocker.
 2. Close with one **lesson** line: which single habit would have made this round unnecessary ("Next time put the done criterion in the first sentence: 'done when …'"). Name the habit, not a rewritten prompt.
 3. Then do the actual task with the answers. The coach is finished.
 
