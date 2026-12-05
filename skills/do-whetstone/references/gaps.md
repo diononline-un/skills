@@ -31,6 +31,7 @@ The order is the priority. Stop at three questions.
 - **Ask when:** two plausible purposes would produce different artefacts (internal dossier vs. demo site; marketing page vs. prototype).
 - **Don't ask when:** the purpose is obvious from the repo or earlier turns.
 - **Pattern:** "Wofür ist das Ergebnis, und wer sieht es? A) <audience 1, outcome> B) <audience 2, outcome> C) nur intern / Test."
+- **Symptom instead of goal** ("es flackert", "check mal meine keyrings", "gibt es Möglichkeiten …"): "Nur Diagnose oder auch fixen, und woran prüfen wir's? A) Diagnose + Vorschlag B) fixen, Ziel: <symptom gone, survives reboot> C) fixen ohne Prüfung (default: B)." 
 
 ## 3. Done criterion and quality bar
 - **Signal:** "richtig gut", "Wow-Effekt", "authentisch", "fix security", "full SaaS", or serial work (N pages, N leads, N issues) without a review gate.
@@ -44,7 +45,8 @@ The order is the priority. Stop at three questions.
 - **Ask when:** the fork changes architecture or wastes work if wrong (custom booking portal later replaced by a hosted tool; UI toolkit swapped during a "port").
 - **Pattern (fork):** "Selbst bauen oder fertigen Dienst einbinden? A) einbinden (<example>) B) selbst bauen C) erst Vergleich (default: A)."
 - **Pattern (invariant):** "Was darf sich dabei nicht ändern? A) <tested behaviour / toolkit / API> B) nichts heilig C) <...>."
-- **Pattern (loop):** "Wann soll die Schleife von selbst anhalten? A) nach N leeren Runden B) bei Budget X C) nie, ich stoppe manuell (default: A, N=3)."
+- **Pattern (autonomy / loop):** "drück durch", "Fragen ignorieren", "freie Hand", or any loop/fan-out: "Was ist das Budget? A) max N Runden/Pakete + Entscheidungsprotokoll B) bis Blocker, dann Bericht C) offen, ich stoppe manuell (default: A)". Also ask what the agent must **not** decide alone, and how long to wait on an external dependency before falling back.
+- **Pattern (environment):** deploys, mounts, installs on a server: "Soll ich vorab prüfen, ob <write access / sudo / compose file / path> da ist, und bei Fehlen sofort melden statt raten? (default: ja)". 
 
 ## 5. Priority and growing scope
 - **Signal:** several tasks in one prompt joined by "und", "außerdem", "ach und". Or follow-ups that add steps minutes apart (review, then fix, then merge, then deploy, then changelog).

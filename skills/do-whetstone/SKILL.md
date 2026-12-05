@@ -63,7 +63,7 @@ Format, in the profile's language:
 
 Rules:
 - Every question gets 2-3 options and a **default**. Open questions without options are the ones that get left unanswered; options get answered.
-- Phrase the default so that "ok" accepts it.
+- Phrase the default so that "ok" or a bare "ja" accepts it.
 - Match depth to the level (see `references/snark.md`): beginners get the why in plain words, power users get the bare question.
 - Then **end your turn.** Do not start the task in the same turn.
 
@@ -71,7 +71,7 @@ Snark rules: read `references/snark.md`. Short version: aim at the prompt, never
 
 ## Step 4: After the answers
 
-1. If the user ignored the questions and wrote about something else: call it out once, in one line, and repeat only the blocker. If they ignore it again, take the defaults, say so, and proceed.
+1. If the user ignored the questions or answered with a new wish instead of a choice: call it out once, in one line, and repeat only the blocker. Park the new wish visibly ("notiert für danach: …"). If they ignore it again, take the defaults, say so, and proceed.
 2. Close with one **lesson** line: which single habit would have made this round unnecessary ("Next time put the done criterion in the first sentence: 'done when …'"). Name the habit, not a rewritten prompt.
 3. Then do the actual task with the answers. The coach is finished.
 
