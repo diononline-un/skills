@@ -42,10 +42,21 @@ docs/do-<name>.md      human page per skill
 evals/do-<name>/       trigger and behaviour cases
 scripts/validate.py    structural checks (run in CI)
 scripts/install.sh     symlink installer
+scripts/run-evals.py   trigger + behaviour evals via headless claude -p
 ```
 
-## Validate
+## Validate and eval
 
 ```bash
 python3 scripts/validate.py
 ```
+
+```bash
+python3 scripts/run-evals.py do-whetstone --jobs 6
+```
+
+The eval run needs a logged-in `claude` CLI and costs tokens. It writes `evals/<skill>/last-run.md`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
