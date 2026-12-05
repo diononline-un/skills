@@ -22,6 +22,9 @@ Workflows that keep coming up in past sessions, ranked by frequency × cost when
 | 14 | **do-rice** | 8/30 (OpenCode) | Linux desktop changes (compositor, theme, shell) always need the same safety net, and direction changes pile up. | Snapshot → apply → visual check → rollback, plus a one-line decision log so later wishes don't undo earlier ones. |
 | 15 | **do-install** | 6/30 (OpenCode) + 3 | AUR, AppImage, Flatpak and GitHub installs all need the same follow-up work. | Install, autostart, desktop entry, verify. |
 
+| 16 | **do-review** | 1 (work) + several | An independent second-agent code review was requested by an unresolvable tool name, and the review turned up 12 findings. | Fixed review prompt with severities, run by a fresh subagent. No tool name to remember. |
+| 17 | **do-skill-release** | 2 (work) | Shipping a skill: an English README with reasoning, a PR after a reference PR, a team page with graphics, a pitch message in German. | Templates for the README, PR text, team page and pitch. Pairs with docs/skill-anatomy.md. |
+
 Smaller, one-off candidates:
 - Docker single-command deploy to a VPS (port, password, registry limits).
 - Browser extension: wire up a new shop or agent site (DOM capture, per-site config), plus store submission (seen 3×).

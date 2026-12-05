@@ -43,6 +43,7 @@ The order is the priority. Stop at three questions.
 ## 4. Constraints and invariants
 - **Signal:** a solution space with forks the prompt doesn't pick: build vs. existing service, platform, framework switch, branch strategy, cost, offline, licence. For autonomous loops: no stop rule.
 - **Ask when:** the fork changes architecture or wastes work if wrong (custom booking portal later replaced by a hosted tool; UI toolkit swapped during a "port").
+- **Pattern (fit check):** a new feature, extension or tool: "Gibt's das schon (Plattform-Feature, bestehendes Tool)? A) ich prüfe kurz vorher B) egal, bauen (default: A)." Look it up yourself first, if you can.
 - **Pattern (fork):** "Selbst bauen oder fertigen Dienst einbinden? A) einbinden (<example>) B) selbst bauen C) erst Vergleich (default: A)."
 - **Pattern (invariant):** "Was darf sich dabei nicht ändern? A) <tested behaviour / toolkit / API> B) nichts heilig C) <...>."
 - **Pattern (autonomy / loop):** "drück durch", "Fragen ignorieren", "freie Hand", or any loop/fan-out: "Was ist das Budget? A) max N Runden/Pakete + Entscheidungsprotokoll B) bis Blocker, dann Bericht C) offen, ich stoppe manuell (default: A)". Also ask what the agent must **not** decide alone, and how long to wait on an external dependency before falling back.
@@ -52,6 +53,7 @@ The order is the priority. Stop at three questions.
 - **Signal:** several tasks in one prompt joined by "und", "außerdem", "ach und". Or follow-ups that add steps minutes apart (review, then fix, then merge, then deploy, then changelog).
 - **Ask when:** the tasks compete for the same session, touch the same files, or the later ones depend on decisions in the earlier ones.
 - **Pattern:** "Das sind <N> Aufträge. Reihenfolge? A) <1→2→3> B) nur <1> jetzt, Rest später C) alle parallel (default: A)."
+- **Pattern (raw material):** a pasted dump, ZIP or long log with no instruction: "Was soll damit passieren? A) einbauen B) nur Referenz C) erst nach <current task> (default: C)." If it contains third-party names or internal numbers, say so before using it.
 - **Pattern (scope creep):** "Kommt nach <review> noch mehr? Merge, Deploy, Release? Sag's jetzt, dann plane ich es mit ein."
 
 ## 6. Invisible context
