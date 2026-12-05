@@ -50,6 +50,8 @@ def run_claude(skill, prompt, tools="Skill,Read,Glob,Grep"):
                     invoked = True
         if event.get("type") == "result":
             result = event.get("result") or ""
+    if "hit your" in result and "limit" in result:
+        raise RuntimeError(f"usage limit reached: {result.strip()}")
     return invoked, result
 
 
@@ -62,6 +64,8 @@ def judge(prompt, response, expectations):
         'Answer with JSON only: {"results": [{"n": 1, "pass": true, "why": "..."}, ...]}')
     out = subprocess.run(["claude", "-p", ask], capture_output=True, text=True,
                          timeout=TIMEOUT).stdout
+    if "hit your" in out and "limit" in out:
+        raise RuntimeError(f"usage limit reached: {out.strip()}")
     start, end = out.find("{"), out.rfind("}")
     try:
         return json.loads(out[start:end + 1])["results"]
@@ -116,7 +120,12 @@ def main():
     ap.add_argument("--only", choices=["triggers", "behavior"])
     args = ap.parse_args()
     skills = args.skills or sorted(p.name for p in (ROOT / "evals").iterdir() if p.is_dir())
-    sys.exit(1 if sum(run_skill(s, args.jobs, args.only) for s in skills) else 0)
+    try:
+        failures = sum(run_skill(s, args.jobs, args.only) for s in skills)
+    except RuntimeError as err:
+        print(f"aborted, results not valid: {err}", file=sys.stderr)
+        sys.exit(2)
+    sys.exit(1 if failures else 0)
 
 
 if __name__ == "__main__":
