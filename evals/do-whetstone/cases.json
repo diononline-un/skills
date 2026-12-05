@@ -18,7 +18,7 @@
     "negative": [
       "!bau einfach die landingpage, specs stehen in docs/landing.md",
       "wie siehts aus?",
-      "los",
+      "danke, passt so",
       "ja mach",
       "1B, 2A, 3: nur intern",
       "rename getUser to fetchUser in src/api.ts and update all call sites, tests must stay green",
