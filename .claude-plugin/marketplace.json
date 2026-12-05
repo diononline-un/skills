@@ -1,0 +1,14 @@
+{
+  "name": "do-skills",
+  "description": "Dion Otto's agent skills (do-*): prompt coaching, design and more.",
+  "owner": {
+    "name": "Dion Otto"
+  },
+  "plugins": [
+    {
+      "name": "do-skills",
+      "source": "./",
+      "description": "Dion Otto's agent skills (do-*): prompt coaching, design and more."
+    }
+  ]
+}
