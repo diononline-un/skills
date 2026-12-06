@@ -5,7 +5,7 @@ Workflows that keep coming up in past sessions, ranked by frequency × cost when
 | # | Skill (working name) | Seen | Why a skill | Sketch |
 |---|---|---|---|---|
 | 0 | **do-issue-package** | 30 (dsh) | The same 1,300+ character start prompt ("read AGENTS.md, the architecture doc and package X …") was pasted 30 times. | Capsule: worktree, test DB, scope guard (only the named files), tests, commit, push, report. The prompt becomes `/do-issue-package D0-b`. |
-| 1 | **do-design** | 6+ | Already exists in a separate repo. It was referenced in sessions where it wasn't installed, so Claude improvised. | Move it here so `install.sh` puts it everywhere. Design audit with screenshots, scores and a swap test. |
+| 1 | ~~**do-design**~~ ✅ | 6+ | Moved into `skills/do-design` ([docs/do-design.md](docs/do-design.md)). | Shipped (v1.2.0). |
 | 2 | **do-handover** | 7 + 19 (dsh) | Start prompts for a builder agent (dsh, Kimi, …) and handover docs for a parallel or next session get rewritten every time. Missing "you must start X" steps stalled whole pipelines. | Fixed template: goal, done criterion, issues, branch, how to verify, and **who starts what**. Output is a versioned prompt file in the repo. |
 | 3 | **do-wrap-up** | 4 | Session close (docs, merge side branches to main, delete branches) is done by hand every time, and failed on remote branch deletion each time. | Checklist plus branch audit plus handover note. Knows the platform's push limits upfront. |
 | 4 | **do-lead-sites** | 3 long sessions | The most expensive workflow: a missing goal led to a wrong build, and a missing quality bar led to hundreds of generic concepts plus a one-day idle loop. | Lead → concept → builder → audit → publish with QR. Built-in **pilot gate**, quality checklist (via do-design) and an idle-exit rule for loops. |
@@ -31,4 +31,4 @@ Smaller, one-off candidates:
 - Linux tool installs and desktop troubleshooting (Arch/CachyOS, seen 3–5×).
 - Google Business Profile copy rules.
 
-**Recommended next:** do-issue-package (it replaces a prompt you paste 30 times, and is almost written already), do-design (move it in), then do-handover with do-status. do-deploy is next, built from your own best deploy prompt.
+**Recommended next:** do-issue-package (it replaces a prompt you paste 30 times, and is almost written already), then do-handover with do-status. do-deploy is next, built from your own best deploy prompt.

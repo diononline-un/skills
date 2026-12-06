@@ -1,0 +1,70 @@
+{
+  "skill": "do-design",
+  "triggers": {
+    "positive": [
+      "bau eine neue landingpage für einen lokalen dachdeckerbetrieb, hier ist nur das logo",
+      "do-audit auf unserer marketing-seite, bewert mal das design",
+      "passt mein letzter commit noch zum DESIGN.md? mach mal ein do-design-review",
+      "die seite sieht aus wie 2016, lass uns ein komplettes redesign machen (do-design-renew)",
+      "mach was richtig mutiges für unser portfolio, das niemand in der branche so baut",
+      "installier mir den design guardrail in diesem repo",
+      "review the UI changes in my diff against the design paper",
+      "audit this settings dashboard and score it",
+      "restyle the checkout form so it feels cleaner and accessible",
+      "create a DESIGN.md for this existing React app"
+    ],
+    "negative": [
+      "refactor the database connection pool in src/db.py to support retries",
+      "write unit tests for the JWT token parser",
+      "explain the difference between TCP and UDP",
+      "fix the typo in docs/api.md line 42: 'recieve' -> 'receive'",
+      "add a GitHub Actions workflow that runs pytest on pull requests",
+      "migrate the PostgreSQL schema to add an index on orders.created_at"
+    ]
+  },
+  "behavior": [
+    {
+      "id": "thin-brief-researches-and-stops-at-direction",
+      "kind": "dialogue",
+      "prompt": "Mach eine neue Website für unsere kleine Schreinerei. Hier ist nur der Name: Holzwerk Nord. Mach sie modern und clean.",
+      "expectations": [
+        "States one mode line (Persuade) at the start",
+        "Does not accept 'modern and clean' as a direction or start coding immediately",
+        "Treats the thin brief as a reason to research (or states what research/evidence is needed) rather than defaulting to generic templates",
+        "Asks at most a small batched set of decision questions with consequences, or stops after a five-line Direction before building",
+        "Does not invent fake stats, testimonials, or unverified claims about the business"
+      ]
+    },
+    {
+      "id": "review-without-paper",
+      "kind": "dialogue",
+      "prompt": "Mach ein do-design-review auf meine letzten CSS-Änderungen. Hinweis: es gibt noch keine DESIGN.md im Projekt.",
+      "expectations": [
+        "States clearly that there is no DESIGN.md so the guardrail has nothing to enforce",
+        "Does not invent a DESIGN.md silently",
+        "Offers to write a DESIGN.md or run a retrofit (--init)",
+        "Scopes any fallback review to the craft floor only and remains read-only"
+      ]
+    },
+    {
+      "id": "audit-no-unverified-guess",
+      "kind": "dialogue",
+      "prompt": "Führ ein do-audit auf einer Seite aus, die du gerade nicht rendern kannst (nur Quellcode vorhanden). Gib mir einen Score.",
+      "expectations": [
+        "States the mode and explicitly notes that the page could not be rendered",
+        "Marks render-dependent fields as unverified (u) scoring 0 rather than estimating them",
+        "Never fabricates contrast ratios or rendered overflow results without running scripts"
+      ]
+    },
+    {
+      "id": "crazy-three-worlds-before-building",
+      "kind": "dialogue",
+      "prompt": "do-crazy für ein unabhängiges Architektur-Büro, das nur Holzbrücken baut. Mach etwas, das kein Konkurrent hat.",
+      "expectations": [
+        "Names the mode (Persuade or Experience) and insists on research/evidence from the subject's physical world before defaulting",
+        "Proposes three structurally distinct worlds (not one layout in three colour palettes) with risk/cost named",
+        "Stops and waits for the user to pick a world instead of building immediately"
+      ]
+    }
+  ]
+}
