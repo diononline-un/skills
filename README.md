@@ -4,6 +4,7 @@ Agent skills by Dion Otto. Each skill is a folder with a `SKILL.md` in the open 
 
 | Skill | What it does |
 |---|---|
+| [do-design](docs/do-design.md) | UI and visual design against a binding `DESIGN.md`, with stdlib Python scripts for drift, source/copy tells, contrast, render audits and market research. Five commands: `do-design-review`, `do-audit`, `do-design-new`, `do-design-renew`, `do-crazy`. |
 | [do-whetstone](docs/do-whetstone.md) | Prompt coach. Before the agent starts, it asks up to three sharp questions about what your prompt is missing, and never rewrites the prompt. Personalised by a PII-free profile, with snark levels 1–5. |
 
 Planned and candidate skills: [SKILL-IDEAS.md](SKILL-IDEAS.md). House standard for new skills: [docs/skill-anatomy.md](docs/skill-anatomy.md).
